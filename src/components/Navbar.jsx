@@ -1,7 +1,14 @@
-import React from 'react';
-import { Link, NavLink } from 'react-router';
+import React, { useContext } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router';
+import { AuthContext } from '../Context/AuthContext';
+import toast from 'react-hot-toast';
+import { IoIosLogOut } from 'react-icons/io';
 
 const Navbar = () => {
+    const { user, logOut } = useContext(AuthContext)
+    // console.log(user);
+    
+    const navigate = useNavigate()
     const links = (
         <>
             <NavLink to='/' className={({ isActive }) => (isActive ? 'text-red-500' : '')}>Home</NavLink>
@@ -10,6 +17,24 @@ const Navbar = () => {
             <NavLink to='/myRecipe' className={({ isActive }) => (isActive ? 'text-red-500' : '')}>My Recipe</NavLink>
         </>
     )
+    const handleLogout = () => {
+        logOut()
+            .then(() => {
+                toast.success('Logout successfully !', {
+                    duration: 3000,
+                    position: 'top-center',
+                    style: {
+                        background: '#fff',
+                        color: '#333',
+                    },
+                    icon: '👏',
+                })
+                navigate('/signIn')
+            })
+            .catch((error) => {
+                console.log(error)
+            })
+    }
     return (
         <div className="navbar bg-base-100 shadow-sm">
             <div className="navbar-start">
@@ -19,8 +44,23 @@ const Navbar = () => {
                     </div>
                     <ul
                         tabIndex={0}
-                        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+                        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow space-y-2">
                         {links}
+                        {user ? (
+                            <button
+                                onClick={handleLogout}
+                                className='text-start cursor-pointer'
+                            >
+                                Logout
+                            </button>
+                        ) : (
+                            <Link
+                                to='/signIn'
+                                className='text-start cursor-pointer'
+                            >
+                                Login
+                            </Link>
+                        )}
                     </ul>
                 </div>
                 <Link to='/'
@@ -35,8 +75,62 @@ const Navbar = () => {
                     {links}
                 </ul>
             </div>
-            <div className="navbar-end">
-                <a className="btn">Button</a>
+
+            <div className='navbar-end font-three'>
+                <div className='dropdown dropdown-end'>
+                    <div
+                        tabIndex={0}
+                        role='button'
+                        className='btn btn-ghost btn-circle avatar relative group'
+                    >
+                        <div className='w-10 rounded-full '>
+                            {/* <img
+                                    alt="uploading"
+                                    src={`${user ? user.photoURL : "https://i.ibb.co.com/84TKBCHZ/user-icon-1024x1024-dtzturco.png"}`}
+                                /> */}
+                            <img alt='Login' src={user ? user.photoURL : "https://i.ibb.co.com/84TKBCHZ/user-icon-1024x1024-dtzturco.png"} />
+
+                            {/* hover profile name */}
+                            <div className='absolute top-full  transform -translate-x-1/2 mt-4 px-3 bg-fuchsia-700 text-white py-1 text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap'>
+                                <p>{user ? user.displayName : 'Please Login'}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <ul
+                        tabIndex={0}
+                        className='menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow'
+                    >
+                        <li>
+                            {user ? (
+                                <Link to='/profile' className='text-lg'>
+                                    Profile
+                                </Link>
+                            ) : (
+                                <Link to='/signIn' className='px-4 py-2 text-lg'>
+                                    Login
+                                </Link>
+                            )}
+                        </li>
+                    </ul>
+                </div>
+
+                <div className='hidden md:flex font-three font-bold'>
+                    {user ? (
+                        <button
+                            onClick={handleLogout}
+                            className='bg-white px-3 font-bold py-2 rounded-lg text-fuchsia-500 ml-4 border-2 hover:bg-fuchsia-500 hover:text-white cursor-pointer'
+                        >
+                            <IoIosLogOut />
+                        </button>
+                    ) : (
+                        <Link
+                            to='/signIn'
+                            className='bg-white px-4 py-2 rounded-lg text-fuchsia-500 ml-4 border-2 hover:bg-fuchsia-500  cursor-pointer   hover:text-white'
+                        >
+                            Login
+                        </Link>
+                    )}
+                </div>
             </div>
         </div>
     );
