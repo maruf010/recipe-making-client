@@ -6,31 +6,7 @@ import Swal from 'sweetalert2';
 const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
     console.log(recipe);
 
-    const { _id, image, title, ingredients, instructions, time, cuisineType } = recipe;
-    // const isLiked = false;
-
-    // const handleLiked = (id) => {
-    //     fetch(`http://localhost:3000/recipes/${id}`, {
-    //         method: 'PATCH',
-    //         headers: {
-    //             'Content-Type': 'application/json'
-    //         },
-    //         body: JSON.stringify({})
-    //     })
-    //         .then(res => res.json())
-    //         .then(data => {
-    //             console.log(data);
-    //             if (data.modifiedCount) {
-    //                 Swal.fire({
-    //                     position: "top-end",
-    //                     icon: "success",
-    //                     title: "You Like the Recipe",
-    //                     showConfirmButton: false,
-    //                     timer: 1500
-    //                 });
-    //             };
-    //         });
-    // };
+    const { _id, image, title, ingredients, instructions, time, cuisineType, categories } = recipe;
 
     const handleDelete = (_id) => {
         console.log(_id);
@@ -83,6 +59,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                         <div className="badge badge-secondary">{cuisineType}</div>
                         <div className="badge badge-outline">{time ? time : 0} min</div>
                     </h2>
+                    <div className="text-green-500">Category : <span className='text-fuchsia-600'>{categories} min</span></div>
                     <p>Ingredients: {ingredients}</p>
                     <p>Instructions: {instructions}</p>
                     <div className="card-actions justify-end">
@@ -93,12 +70,6 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                         <Link to={`/recipe-details/${_id}`}>
                             <div className="badge badge-outline">See Details</div>
                         </Link>
-                        {/* <button onClick={() => handleLiked(_id)}>
-                            <span className='text-fuchsia-500'>{likeCount || 0}</span>
-                            {
-                                isLiked ? <BiSolidLike /> : <BiLike />
-                            }
-                        </button> */}
                     </div>
                 </div>
             </div>

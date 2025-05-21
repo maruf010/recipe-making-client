@@ -1,12 +1,29 @@
-import React from 'react';
+import React, { useContext, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
+import { AuthContext } from '../Context/AuthContext';
+import Swal from 'sweetalert2';
 
 
 
 
 const RecipeDetails = () => {
-    const { title, image, cuisineType, time, instructions, ingredients,categories } = useLoaderData();
-    console.log(title, image, cuisineType, time, instructions, ingredients,categories);
+    const { _id, email, title, likeCount, image, cuisineType, time, instructions, ingredients, categories } = useLoaderData();
+    const [likes, setLikes] = useState(likeCount);
+    const { user } = useContext(AuthContext);
+
+    const handleLike = async () => {
+        if (user.email === email) {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "You can't like your own recipe!",
+            });
+            return;
+        }
+
+        const res = await fetch(`http://localhost:3000/recipes/${_id}`, { method: "PATCH" });
+        if (res.ok) setLikes(likes + 1);
+    };
 
 
     return (
@@ -16,12 +33,12 @@ const RecipeDetails = () => {
                     {/* details */}
                     <div className="w-full text-center rounded-sm  lg:text-left p-5 lg:p-10 shadow-[0px_0px_32px_-15px_rgba(245,0,255,0.5)]">
                         <h1 className="text-2xl md:text-5xl font-bold leading-none sm:text-5xl">
-                            {title}
+                            Title: {title}
                         </h1>
                         <p className="mt-6 mb-4 text-lg text-gray-500">
                             <span className='text-green-500'>Instructions : </span> {instructions}
                         </p>
-                        
+
                         <div className=''>
                             <span className='mr-2 text-xl font-medium text-blue-600  p-1'>Category :</span>
 
@@ -35,7 +52,7 @@ const RecipeDetails = () => {
                             </a>
                         </div>
                         <p className="mt-6 mb-4 text-lg text-gray-500">
-                            <span className='text-green-500'>Categories : </span> {categories}
+                            <span className='text-green-500'>Category : </span> {categories}
                         </p>
                         <div className='space-y-2 mt-5'>
                             <p className='text-lg font-medium'>Time : <span className='text-green-500'>{time} min</span></p>
@@ -58,7 +75,12 @@ const RecipeDetails = () => {
                                 <span className="absolute inset-0 w-full h-full transition duration-200 ease-out rounded bg-gradient-to-br to-purple-600 from-blue-500"></span>
                                 <span className="relative">More Recipes</span>
                             </Link>
+                            <button
+                                onClick={handleLike}
+                                className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
+                            >❤️ {likes}
 
+                            </button>
                         </div>
                     </div>
                     {/* image form */}

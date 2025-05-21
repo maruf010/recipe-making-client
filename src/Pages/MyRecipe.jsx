@@ -20,7 +20,7 @@ const MyRecipe = () => {
     }, [user?.email]);
 
     return (
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 my-10 gap-10 lg:w-11/12 mx-5 lg:mx-auto'>
+        <div className='min-h-screen grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 my-10 gap-10 lg:w-11/12 mx-5 lg:mx-auto'>
             {
                 recipes.map(recipe =>
                     <MyRecipeCard key={recipe._id}

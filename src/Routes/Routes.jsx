@@ -13,6 +13,7 @@ import MyRecipe from "../Pages/MyRecipe";
 import ForgotPasswordPage from "../components/ForgotPasswordPage";
 import RecipeDetails from "../Pages/RecipeDetails";
 import UpdateRecipe from "../components/UpdateRecipe";
+import Loading from "../components/Loading";
 
 
 
@@ -24,7 +25,6 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                loader: () => fetch('http://localhost:3000/recipes'),
                 Component: Home,
             },
             {
@@ -38,7 +38,8 @@ export const router = createBrowserRouter([
             {
                 path: '/allRecipe',
                 loader: () => fetch('http://localhost:3000/recipes'),
-                Component: AllRecipe
+                Component: AllRecipe,
+                hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: '/addRecipe',
@@ -56,6 +57,7 @@ export const router = createBrowserRouter([
                         <MyRecipe></MyRecipe>
                     </PrivateRoute>
                 ),
+                hydrateFallbackElement: <Loading></Loading>,
             },
             {
                 path: '/recipe-details/:id',
@@ -64,12 +66,14 @@ export const router = createBrowserRouter([
                     <PrivateRoute>
                         <RecipeDetails></RecipeDetails>
                     </PrivateRoute>
-                )
+                ),
+                hydrateFallbackElement: <Loading></Loading>,
             },
             {
                 path: '/update-recipe/:id',
                 loader: ({ params }) => fetch(`http://localhost:3000/recipes/${params.id}`),
                 Component: UpdateRecipe,
+                hydrateFallbackElement: <Loading></Loading>,
             },
 
 
