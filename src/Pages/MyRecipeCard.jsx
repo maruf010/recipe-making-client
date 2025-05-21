@@ -1,15 +1,11 @@
-import React from 'react';
-// import { BiLike, BiSolidLike } from 'react-icons/bi';
-import { Link } from 'react-router';
+import React, { useState } from 'react';
 import Swal from 'sweetalert2';
+import UpdateRecipe from '../components/UpdateRecipe';
 
 const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
-    console.log(recipe);
-
-    const { _id, image, title, ingredients, instructions, time, cuisineType, categories } = recipe;
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const handleDelete = (_id) => {
-        console.log(_id);
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
@@ -19,60 +15,53 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
             cancelButtonColor: "#d33",
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
-            console.log(result.isConfirmed);
-
             if (result.isConfirmed) {
-
                 fetch(`http://localhost:3000/recipes/${_id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())
                     .then(data => {
-                        console.log('after delete', data);
                         if (data.deletedCount) {
-                            Swal.fire({
-                                title: "Deleted!",
-                                text: "Your recipe has been deleted.",
-                                icon: "success"
-                            });
-                            //remove the recipe state
-                            const remainingRecipes = recipes.filter(recipe => recipe._id !== _id);
-                            setRecipes(remainingRecipes)
+                            Swal.fire("Deleted!", "Your recipe has been deleted.", "success");
+                            const remaining = recipes.filter(r => r._id !== _id);
+                            setRecipes(remaining);
                         }
-                    })
+                    });
             }
         });
-
     };
+
     return (
         <div>
-            <div key={recipe._id} recipe={recipe} className="card bg-base-100 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)] ">
+            <div className="card bg-base-100 shadow-lg">
                 <figure>
-                    <img
-                        className='h-60 w-full'
-                        src={image}
-                        alt="Coming Soon" />
+                    <img className='h-60 w-full' src={recipe.image} alt="Coming Soon" />
                 </figure>
                 <div className="card-body">
                     <h2 className="card-title">
-                        {title}
-                        <div className="badge badge-secondary">{cuisineType}</div>
-                        <div className="badge badge-outline">{time ? time : 0} min</div>
+                        {recipe.title}
+                        <div className="badge badge-secondary">{recipe.cuisineType}</div>
+                        <div className="badge badge-outline">{recipe.time} min</div>
                     </h2>
-                    <div className="text-green-500">Category : <span className='text-fuchsia-600'>{categories} min</span></div>
-                    <p>Ingredients: {ingredients}</p>
-                    <p>Instructions: {instructions}</p>
+                    <div className="text-green-500">Category: <span className='text-fuchsia-600'>{recipe.categories}</span></div>
+                    <p>Ingredients: {recipe.ingredients}</p>
+                    <p>Instructions: {recipe.instructions}</p>
+
                     <div className="card-actions justify-end">
-                        <div onClick={() => handleDelete(_id)} className="badge badge-outline">Delete</div>
-                        <Link to={`/update-recipe/${_id}`}>
-                            <div className="badge badge-outline">Update</div>
-                        </Link>
-                        <Link to={`/recipe-details/${_id}`}>
-                            <div className="badge badge-outline">See Details</div>
-                        </Link>
+                        <div onClick={() => handleDelete(recipe._id)} className="badge badge-outline cursor-pointer">Delete</div>
+                        <div onClick={() => setIsModalOpen(true)} className="badge badge-outline cursor-pointer">Update</div>
                     </div>
                 </div>
             </div>
+
+            {isModalOpen && (
+                <UpdateRecipe
+                    recipe={recipe}
+                    setIsModalOpen={setIsModalOpen}
+                    setRecipes={setRecipes}
+                    recipes={recipes}>
+                </UpdateRecipe>
+            )}
         </div>
     );
 };

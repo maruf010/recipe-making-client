@@ -7,7 +7,7 @@ const MyRecipe = () => {
     const { user } = useContext(AuthContext)
     console.log(user);
     const initialRecipe = useLoaderData()
-    console.log(initialRecipe);
+    // console.log(initialRecipe);
     
     const [recipes, setRecipes] = useState(initialRecipe);
 
