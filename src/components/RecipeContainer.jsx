@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import RecipeCard from './RecipeCard';
 import HomeCard from './HomeCard';
 
 
@@ -11,6 +10,8 @@ const RecipeContainer = ({ recipes }) => {
     console.log(recipes);
 
     const [displayRecipe, setDisplayRecipe] = useState([]);
+    console.log(displayRecipe);
+    
     const [showAll, setShowAll] = useState(false)
     useEffect(() => {
         if (showAll) {

@@ -50,7 +50,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/myRecipe',
-                loader: () => fetch('http://localhost:3000/recipes'),
+                loader: ({params}) => fetch(`http://localhost:3000/my-recipes/${params.email}`),
                 element: (
                     <PrivateRoute>
                         <MyRecipe></MyRecipe>

@@ -1,15 +1,22 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
+import { AuthContext } from '../Context/AuthContext';
 
 const AddRecipe = () => {
-const navigate = useNavigate();
+    const { user } = useContext(AuthContext)
+    const email = user.email
+    console.log(email);
+
+    const navigate = useNavigate();
     const handleAddRecipe = (e) => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
         const newRecipe = Object.fromEntries(formData.entries())
         console.log(newRecipe);
+        // Add user email from context to newRecipe object
+        newRecipe.email = email;
         //send to server
         fetch("http://localhost:3000/recipes", {
             method: 'POST',

@@ -1,34 +1,36 @@
 import React from 'react';
-import { BiLike, BiSolidLike } from 'react-icons/bi';
+// import { BiLike, BiSolidLike } from 'react-icons/bi';
 import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
 const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
-    const { likeCount, isLiked, _id, image, title, ingredients, instructions, time, cuisineType } = recipe;
+    console.log(recipe);
+
+    const { _id, image, title, ingredients, instructions, time, cuisineType } = recipe;
     // const isLiked = false;
 
-    const handleLiked = (id) => {
-        fetch(`http://localhost:3000/recipes/${id}`, {
-            method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({})
-        })
-            .then(res => res.json())
-            .then(data => {
-                console.log(data);
-                if (data.modifiedCount) {
-                    Swal.fire({
-                        position: "top-end",
-                        icon: "success",
-                        title: "You Like the Recipe",
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-                };
-            });
-    };
+    // const handleLiked = (id) => {
+    //     fetch(`http://localhost:3000/recipes/${id}`, {
+    //         method: 'PATCH',
+    //         headers: {
+    //             'Content-Type': 'application/json'
+    //         },
+    //         body: JSON.stringify({})
+    //     })
+    //         .then(res => res.json())
+    //         .then(data => {
+    //             console.log(data);
+    //             if (data.modifiedCount) {
+    //                 Swal.fire({
+    //                     position: "top-end",
+    //                     icon: "success",
+    //                     title: "You Like the Recipe",
+    //                     showConfirmButton: false,
+    //                     timer: 1500
+    //                 });
+    //             };
+    //         });
+    // };
 
     const handleDelete = (_id) => {
         console.log(_id);
@@ -91,12 +93,12 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                         <Link to={`/recipe-details/${_id}`}>
                             <div className="badge badge-outline">See Details</div>
                         </Link>
-                        <button onClick={() => handleLiked(_id)}>
+                        {/* <button onClick={() => handleLiked(_id)}>
                             <span className='text-fuchsia-500'>{likeCount || 0}</span>
                             {
                                 isLiked ? <BiSolidLike /> : <BiLike />
                             }
-                        </button>
+                        </button> */}
                     </div>
                 </div>
             </div>
