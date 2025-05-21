@@ -1,0 +1,77 @@
+import React from 'react';
+import { Link, useLoaderData } from 'react-router';
+
+
+
+
+const RecipeDetails = () => {
+    const { title, image, cuisineType, time, instructions, ingredients,categories } = useLoaderData();
+    console.log(title, image, cuisineType, time, instructions, ingredients,categories);
+
+
+    return (
+        <div className='font-three w-11/12 mx-auto py-10 md:py-5 lg:py-0'>
+            <section className="min-h-screen">
+                <div className="container flex items-center gap-10  mx-auto sm:py-12 lg:py-12 lg:flex-row flex-col-reverse">
+                    {/* details */}
+                    <div className="w-full text-center rounded-sm  lg:text-left p-5 lg:p-10 shadow-[0px_0px_32px_-15px_rgba(245,0,255,0.5)]">
+                        <h1 className="text-2xl md:text-5xl font-bold leading-none sm:text-5xl">
+                            {title}
+                        </h1>
+                        <p className="mt-6 mb-4 text-lg text-gray-500">
+                            <span className='text-green-500'>Instructions : </span> {instructions}
+                        </p>
+                        
+                        <div className=''>
+                            <span className='mr-2 text-xl font-medium text-blue-600  p-1'>Category :</span>
+
+                            <a className="relative px-5 py-2 font-medium text-white group">
+                                <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform translate-x-0 -skew-x-12 bg-purple-500 group-hover:bg-purple-700 group-hover:skew-x-12"></span>
+                                <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform skew-x-12 bg-purple-700 group-hover:bg-purple-500 group-hover:-skew-x-12"></span>
+
+                                <span className="absolute bottom-0 left-0 hidden w-10 h-20 transition-all duration-100 ease-out transform -translate-x-8 translate-y-10 bg-purple-600 -rotate-12"></span>
+                                <span className="absolute bottom-0 right-0 hidden w-10 h-20 transition-all duration-100 ease-out transform translate-x-10 translate-y-8 bg-purple-400 -rotate-12"></span>
+                                <span className="relative">{cuisineType}</span>
+                            </a>
+                        </div>
+                        <p className="mt-6 mb-4 text-lg text-gray-500">
+                            <span className='text-green-500'>Categories : </span> {categories}
+                        </p>
+                        <div className='space-y-2 mt-5'>
+                            <p className='text-lg font-medium'>Time : <span className='text-green-500'>{time} min</span></p>
+                            <p className='text-lg font-medium'>Ingredients : <span className='text-orange-600'>{ingredients}</span></p>
+                        </div>
+                        <div className="mt-5 flex flex-col space-y-4 sm:items-center sm:justify-center sm:flex-row sm:space-y-0 sm:space-x-4 lg:justify-start gap-2">
+
+                            <Link to='/' onClick={() => {
+                                (prev => !prev)
+                                window.scrollTo({ top: 0, behavior: 'smooth' })
+                            }} className="rounded-md px-6 py-2.5 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium border-indigo-600 text-indigo-600 ">
+                                <span className="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-indigo-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
+                                <span className="relative text-indigo-600 transition duration-300 group-hover:text-white ease">Back to Home</span>
+                            </Link>
+
+                            <Link to="/allRecipe" className="px-7 py-3 relative rounded group  text-white font-medium inline-block">
+                                <span className="absolute top-0 left-0 w-full h-full rounded opacity-50 filter blur-sm bg-gradient-to-br from-purple-600 to-blue-500"></span>
+                                <span className="h-full w-full inset-0 absolute mt-0.5 ml-0.5 bg-gradient-to-br filter group-active:opacity-0 rounded opacity-50 from-purple-600 to-blue-500"></span>
+                                <span className="absolute inset-0 w-full h-full transition-all duration-200 ease-out rounded shadow-xl bg-gradient-to-br filter group-active:opacity-0 group-hover:blur-sm from-purple-600 to-blue-500"></span>
+                                <span className="absolute inset-0 w-full h-full transition duration-200 ease-out rounded bg-gradient-to-br to-purple-600 from-blue-500"></span>
+                                <span className="relative">More Recipes</span>
+                            </Link>
+
+                        </div>
+                    </div>
+                    {/* image form */}
+                    <div className="flex flex-col mx-auto lg:max-w-md xl:max-w-lg">
+                        <img src={image} alt="Coming" className="w-full md:w-5/6 mx-auto rounded-2xl " />
+                        <div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    );
+};
+
+export default RecipeDetails;

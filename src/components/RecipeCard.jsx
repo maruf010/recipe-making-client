@@ -1,14 +1,15 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const RecipeCard = ({ recipe }) => {
     console.log(recipe);
-    const { image, title, ingredients, instructions, time, cuisineType } = recipe;
+    const { _id, image, title, ingredients, instructions, time, cuisineType } = recipe;
 
     return (
         <div className="card bg-base-100 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)] ">
             <figure>
                 <img
-                className='h-56 w-full'
+                    className='h-56 w-full'
                     src={image}
                     alt="Coming Soon..." />
             </figure>
@@ -21,7 +22,9 @@ const RecipeCard = ({ recipe }) => {
                 <p>Instructions: {instructions}</p>
                 <div className="card-actions justify-end">
                     <div className="badge badge-outline">{time ? time : 0} min</div>
-                    <div className="badge badge-outline">See Details</div>
+                    <Link to={`/recipe-details/${_id}`}>
+                        <div className="badge badge-outline">See Details</div>
+                    </Link>
                     <div className="badge badge-outline">Like</div>
                 </div>
             </div>

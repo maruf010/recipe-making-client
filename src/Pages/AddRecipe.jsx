@@ -37,8 +37,8 @@ const navigate = useNavigate();
     };
 
     return (
-        <div className="lg:p-24">
-            <h1 className="text-3xl text-center font-bold my-10">Add Recipe now!</h1>
+        <div className="lg:p-20">
+            <h1 className="text-3xl text-center font-bold mb-10">Add Recipe now!</h1>
             <form onSubmit={handleAddRecipe}>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">

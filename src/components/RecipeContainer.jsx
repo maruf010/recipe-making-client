@@ -25,7 +25,7 @@ const RecipeContainer = ({ recipes }) => {
         <div className='py-12'>
             <h2 className='text-4xl font-bold text-center'> Top Recipes</h2>
 
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10 mx-3 lg:mx-auto' >
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 my-10 mx-3 lg:mx-auto' >
                 {
                     displayRecipe.map((singleRecipe, index) =>
                         <HomeCard key={index} singleRecipe={singleRecipe}>

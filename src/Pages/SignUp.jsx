@@ -5,13 +5,15 @@ import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 
 const SignUp = () => {
-    const { createUser, signInWithGoogle } = useContext(AuthContext);
+    const { createUser, signInWithGoogle,updateUser,setUser } = useContext(AuthContext);
     // console.log(createUser);
     const navigate = useNavigate()
     const [showPassword, setShowPassword] = useState(false)
     const handleSignUp = (e) => {
         e.preventDefault()
         const form = e.target;
+        const name = form.name.value;
+        const photo = form.photo.value;
         const formData = new FormData(form)
         const { email, password, ...userProfile } = Object.fromEntries(formData.entries());
 
@@ -33,8 +35,17 @@ const SignUp = () => {
 
         createUser(email, password)
             .then(res => {
-                console.log(res.user);
-                navigate('/')
+                const user = res.user;
+                updateUser({ displayName: name, photoURL: photo })
+                    .then(() => {
+                        setUser({ ...user, displayName: name, photoURL: photo })
+                        toast.success('Register  successfully!')
+                        navigate('/')
+                    })
+                    .catch((error) => {
+                        console.log(error)
+                        setUser(user)
+                    })
             })
             .catch(error => {
                 console.log(error);

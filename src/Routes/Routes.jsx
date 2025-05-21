@@ -11,6 +11,9 @@ import PrivateRoute from "../Context/PrivateRoute";
 import ErrorPage from "../Pages/ErrorPage";
 import MyRecipe from "../Pages/MyRecipe";
 import ForgotPasswordPage from "../components/ForgotPasswordPage";
+import RecipeDetails from "../Pages/RecipeDetails";
+import UpdateRecipe from "../components/UpdateRecipe";
+
 
 
 export const router = createBrowserRouter([
@@ -47,12 +50,29 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/myRecipe',
+                loader: () => fetch('http://localhost:3000/recipes'),
                 element: (
                     <PrivateRoute>
                         <MyRecipe></MyRecipe>
                     </PrivateRoute>
+                ),
+            },
+            {
+                path: '/recipe-details/:id',
+                loader: ({ params }) => fetch(`http://localhost:3000/recipes/${params.id}`),
+                element: (
+                    <PrivateRoute>
+                        <RecipeDetails></RecipeDetails>
+                    </PrivateRoute>
                 )
             },
+            {
+                path: '/update-recipe/:id',
+                loader: ({ params }) => fetch(`http://localhost:3000/recipes/${params.id}`),
+                Component: UpdateRecipe,
+            },
+
+
             {
                 path: '/profile',
                 Component: Profile
