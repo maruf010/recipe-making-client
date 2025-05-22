@@ -38,23 +38,19 @@ const Navbar = () => {
             })
     }
 
-    const [theme, setTheme] = useState('light');
-
+    //theme
+    const [theme, setTheme] = useState(() => {
+        return localStorage.getItem('theme') || 'light';
+    });
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
     }, [theme]);
-
-    useEffect(() => {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            setTheme(savedTheme);
-        }
-    }, []);
-
+    // Toggle between light and dark
     const toggleTheme = () => {
-        setTheme(theme === 'light' ? 'dark' : 'light');
+        setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
     };
+
     return (
         <div className="navbar shadow px-5 md:px-7 lg:py-4 lg:px-20 font-one bg-white/30 backdrop-blur-sm ">
             <div className="navbar-start">
@@ -70,7 +66,7 @@ const Navbar = () => {
                             <button
                                 onClick={handleLogout}
                                 className='ml-2 text-[16px] text-start cursor-pointer'
-                                >
+                            >
                                 Logout
                             </button>
                         ) : (
@@ -102,7 +98,7 @@ const Navbar = () => {
                             delaySpeed={800}
                         />
                     </span>
-                    
+
                 </Link>
             </div>
             <div className="navbar-center hidden lg:flex">
