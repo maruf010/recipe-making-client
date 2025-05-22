@@ -20,7 +20,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`https://recipe-server-iota.vercel.app/recipes/${_id}`, {
+                fetch(`${import.meta.env.VITE_baseurl}/recipes/${_id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())
@@ -34,7 +34,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
             }
         });
     };
-    const truncateText = (text, wordLimit = 10) => {
+    const truncateText = (text, wordLimit = 12) => {
         const words = text.split(' ');
         if (words.length <= wordLimit) return text;
         return words.slice(0, wordLimit).join(' ') + '...';
@@ -51,7 +51,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                     <img className='h-60 w-full' src={recipe.image} alt="Coming Soon" />
                 </figure>
                 <div className=" space-y-2 p-5">
-                    <h2 className="card-title">
+                    <h2 className="card-title text-2xl">
                         {recipe.title}
                         <div className="badge badge-secondary">{recipe.cuisineType}</div>
                     </h2>
@@ -62,7 +62,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                         Ingredients:{' '}
                         <span className='text-gray-500'>
                             {truncateText(recipe.ingredients)}
-                            {recipe.ingredients.split(' ').length > 20 && (
+                            {recipe.ingredients.split(' ').length > 12 && (
                                 <button onClick={handleShowMore} className="text-blue-400 text-sm  ml-1">Show more</button>
                             )}
                         </span>
@@ -72,7 +72,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                         Instructions:{' '}
                         <span className='text-gray-500'>
                             {truncateText(recipe.instructions)}
-                            {recipe.instructions.split(' ').length > 20 && (
+                            {recipe.instructions.split(' ').length > 12 && (
                                 <button onClick={handleShowMore} className="text-blue-400 text-sm  ml-1">Show more</button>
                             )}
                         </span>

@@ -16,14 +16,14 @@ const RecipeCard = ({ recipe }) => {
             <div className="card-body space-y-3">
                 <h2 className="card-title">
                     {title}
-                    <div className="badge bg-fuchsia-600">{cuisineType}</div>
+                    <div className="badge text-white bg-fuchsia-600">{cuisineType}</div>
                 </h2>
                 <p className='font-medium'>Ingredients: <span className='text-green-400'>{ingredients}</span></p>
                 {/* <p className='font-medium'>Instructions: <span className='text-green-400'>{instructions}</span></p> */}
                 <div className="card-actions justify-end">
                     <div className="badge badge-outline">{time ? time : 0} min</div>
                     <Link to={`/recipe-details/${_id}`}>
-                        <div className="badge bg-green-500 font-medium">See Details</div>
+                        <div className="badge text-white bg-green-500 font-medium">See Details</div>
                     </Link>
                     <div className="badge shadow-[0px_0px_30px_0px_rgba(163,48,134,0.7)]">❤️ {likeCount}</div>
                 </div>

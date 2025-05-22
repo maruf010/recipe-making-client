@@ -10,8 +10,8 @@ const AllRecipe = () => {
         const fetchRecipes = async () => {
             try {
                 const url = cuisineFilter.trim()
-                    ? `https://recipe-server-iota.vercel.app/recipes?cuisine=${encodeURIComponent(cuisineFilter.trim())}`
-                    : 'https://recipe-server-iota.vercel.app/recipes';
+                    ? `${import.meta.env.VITE_baseurl}/recipes?cuisine=${encodeURIComponent(cuisineFilter.trim())}`
+                    : `${import.meta.env.VITE_baseurl}/recipes`;
 
                 const res = await fetch(url);
                 const data = await res.json();
@@ -52,7 +52,14 @@ const AllRecipe = () => {
                     )) : (
                         <div className='flex flex-col justify-center items-center'>
                             <h2 className='text-4xl font-medium text-red-500'>No Recipe in this Cuisine</h2>
-                            <Loading></Loading>
+                            <div className="flex flex-col m-8 rounded shadow-md w-60 sm:w-80 animate-pulse h-96">
+                                <div className="h-48 rounded-t dark:bg-gray-300"></div>
+                                <div className="flex-1 px-4 py-8 space-y-4 sm:p-8 dark:bg-gray-50">
+                                    <div className="w-full h-6 rounded dark:bg-gray-300"></div>
+                                    <div className="w-full h-6 rounded dark:bg-gray-300"></div>
+                                    <div className="w-3/4 h-6 rounded dark:bg-gray-300"></div>
+                                </div>
+                            </div>
                         </div>
                     )
                 }

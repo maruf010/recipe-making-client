@@ -49,7 +49,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/myRecipe',
-                loader: ({ params }) => fetch(`https://recipe-server-iota.vercel.app/my-recipes/${params.email}`),
+                loader: ({ params }) => fetch(`${import.meta.env.VITE_baseurl}/my-recipes/${params.email}`),
                 element: (
                     <PrivateRoute>
                         <MyRecipe></MyRecipe>
@@ -59,7 +59,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/recipe-details/:id',
-                loader: ({ params }) => fetch(`https://recipe-server-iota.vercel.app/recipes/${params.id}`),
+                loader: ({ params }) => fetch(`${import.meta.env.VITE_baseurl}/recipes/${params.id}`),
                 element: (
                     <PrivateRoute>
                         <RecipeDetails></RecipeDetails>
@@ -69,7 +69,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/update-recipe/:id',
-                loader: ({ params }) => fetch(`https://recipe-server-iota.vercel.app/recipes/${params.id}`),
+                loader: ({ params }) => fetch(`${import.meta.env.VITE_baseurl}/recipes/${params.id}`),
                 Component: UpdateRecipe,
                 hydrateFallbackElement: <Loading></Loading>,
             },

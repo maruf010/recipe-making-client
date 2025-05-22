@@ -49,8 +49,8 @@ const SignIn = () => {
     }
     return (
         <>
-            <div className='min-h-screen flex items-center font-three'>
-                <div className='md:mx-auto mx-3  card bg-base-100 w-full max-w-sm shrink-0 shadow-[0px_0px_15px_0px_rgba(255,85,85,0.5),0px_0px_30px_0px_rgba(0,0,255,0.5)]'>
+            <div className='flex justify-center items-center min-h-screen font-three md:mx-auto mx-3 '>
+                <div className='md:mx-auto card  max-w-sm bg-base-100 w-full  shrink-0 shadow-[0px_0px_15px_0px_rgba(255,85,85,0.5),0px_0px_30px_0px_rgba(0,0,255,0.5)]'>
                     <div className='card-body'>
                         <h1 className='text-3xl font-bold text-center mb-2'>
                             Login your Account!

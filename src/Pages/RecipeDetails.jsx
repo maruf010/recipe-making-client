@@ -23,7 +23,7 @@ const RecipeDetails = () => {
             return;
         }
 
-        const res = await fetch(`https://recipe-server-iota.vercel.app/recipes/${_id}`, { method: "PATCH" });
+        const res = await fetch(`${import.meta.env.VITE_baseurl}/recipes/${_id}`, { method: "PATCH" });
         if (res.ok) setLikes(likes + 1);
     };
 

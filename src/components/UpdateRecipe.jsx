@@ -11,7 +11,7 @@ const UpdateRecipe = ({ setIsModalOpen, recipe, recipes, setRecipes }) => {
         const updatedRecipes = Object.fromEntries(formData.entries())
         // console.log(updatedRecipes);
 
-        fetch(`https://recipe-server-iota.vercel.app/recipes/${_id}`, {
+        fetch(`${import.meta.env.VITE_baseurl}/recipes/${_id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'

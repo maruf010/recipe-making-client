@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+
 
 const HomeCard = ({ singleRecipe }) => {
     const { _id, likeCount, image, title, ingredients, instructions, time, cuisineType } = singleRecipe;
     const navigate = useNavigate();
-    const truncateText = (text, wordLimit = 12) => {
+    const truncateText = (text, wordLimit = 13) => {
         const words = text.split(' ');
         if (words.length <= wordLimit) return text;
         return words.slice(0, wordLimit).join(' ') + '...';
@@ -13,9 +16,16 @@ const HomeCard = ({ singleRecipe }) => {
     const handleShowMore = () => {
         navigate(`/recipe-details/${_id}`);
     };
+
+    useEffect(() => {
+        AOS.init({
+            duration: 1500,
+            once: true,
+        });
+    }, []);
     return (
         <div>
-            <div className="card bg-base-100 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)] ">
+            <div data-aos="zoom-in" data-aos-offset="200" className="card bg-base-100 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)] ">
                 <figure>
                     <img
                         className='h-60 w-full'
@@ -32,7 +42,7 @@ const HomeCard = ({ singleRecipe }) => {
                         <span className='text-gray-500'>
                             {truncateText(ingredients)}
                             {ingredients.split(' ').length > 10 && (
-                                <button onClick={handleShowMore} className="text-gray-400 underline  ml-1">Show more</button>
+                                <button onClick={handleShowMore} className="text-blue-500 text-sm cursor-pointer   ml-1">Show more</button>
                             )}
                         </span>
                     </p>
@@ -42,16 +52,17 @@ const HomeCard = ({ singleRecipe }) => {
                         <span className='text-gray-500'>
                             {truncateText(instructions)}
                             {instructions.split(' ').length > 10 && (
-                                <button onClick={handleShowMore} className="text-gray-400 underline ml-1">Show more</button>
+                                <button onClick={handleShowMore} className="text-blue-500 text-sm cursor-pointer  ml-1">Show more</button>
                             )}
                         </span>
                     </p>
-                    <div className="card-actions justify-end">
-                        <div className="badge badge-outline">Duration : {time ? time : 0} min</div>
+                    <div className="card-actions py-3 justify-end">
+                        <div className="badge badge-outline 
+                        text-[15px] md:text-lg p-4">Duration : {time ? time : 0} min</div>
                         <Link to={`/recipe-details/${_id}`}>
-                            <div className="badge bg-fuchsia-600 text-white font-medium">See Details</div>
+                            <div className="badge bg-fuchsia-600 text-white  text-[15px] md:text-lg font-medium p-4">See Details</div>
                         </Link>
-                        <div className="badge text-lg">❤️ {likeCount}</div>
+                        <div className="text-lg lg:text-xl">❤️ {likeCount}</div>
                     </div>
                 </div>
             </div>

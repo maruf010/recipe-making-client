@@ -19,7 +19,7 @@ const AddRecipe = () => {
         newRecipe.email = email;
         newRecipe.likeCount = 0;
         //send to server
-        fetch("https://recipe-server-iota.vercel.app/recipes", {
+        fetch(`${import.meta.env.VITE_baseurl}/recipes`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -45,8 +45,8 @@ const AddRecipe = () => {
     };
 
     return (
-        <div className="lg:p-20">
-            <h1 className="text-3xl text-center font-bold mb-10">Add Recipe now!</h1>
+        <div className="mx-3 lg:w-11/12 lg:mx-auto mb-5">
+            <h1 className="text-3xl text-center mt-3 font-bold mb-10">Add Recipe now!</h1>
             <form onSubmit={handleAddRecipe}>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
@@ -93,7 +93,7 @@ const AddRecipe = () => {
                         </div>
                     </fieldset>
                 </div>
-                <input type="submit" className='bg-green-500 btn mt-4 w-full' value="Add Recipe" />
+                <input type="submit" className='bg-green-500 text-white btn mt-4 w-full' value="Add Recipe" />
             </form>
             <Link to='/'>
                 <button className="btn btn-primary mt-5 w-full">Back to Home</button>
