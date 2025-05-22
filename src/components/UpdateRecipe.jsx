@@ -9,9 +9,9 @@ const UpdateRecipe = ({ setIsModalOpen, recipe, recipes, setRecipes }) => {
         const form = e.target;
         const formData = new FormData(form);
         const updatedRecipes = Object.fromEntries(formData.entries())
-        console.log(updatedRecipes);
+        // console.log(updatedRecipes);
 
-        fetch(`http://localhost:3000/recipes/${_id}`, {
+        fetch(`https://recipe-server-iota.vercel.app/recipes/${_id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -20,7 +20,7 @@ const UpdateRecipe = ({ setIsModalOpen, recipe, recipes, setRecipes }) => {
         })
             .then(res => res.json())
             .then(data => {
-                console.log(data);
+                // console.log(data);
                 if (data.modifiedCount) {
                     Swal.fire({
                         position: "top-end",
@@ -41,12 +41,11 @@ const UpdateRecipe = ({ setIsModalOpen, recipe, recipes, setRecipes }) => {
     };
     return (
         <dialog className="modal modal-open">
-
             <div className="mx-5 lg:mx-auto lg:w-8/12 ">
                 <div className=' p-2 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)]'>
                     <h1 className="text-3xl text-center font-bold mb-2 p-2 rounded-sm lg:mb-5 bg-fuchsia-500">Update Recipe Here</h1>
                     <form onSubmit={handleUpdate}>
-                        <div className='grid grid-cols-1 md:grid-cols-2 gap-1 md:gap-2 lg:gap-4'>
+                        <div className='grid grid-cols-2 gap-1 md:gap-2 lg:gap-4'>
                             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
                                 <label className="label">Title</label>
                                 <input name='title' defaultValue={title} type="text" className="input w-full" placeholder="Type Title" />
@@ -77,7 +76,7 @@ const UpdateRecipe = ({ setIsModalOpen, recipe, recipes, setRecipes }) => {
                                 <label className="label">Preparation Time</label>
                                 <input name='time' defaultValue={time} type="number" className="input w-full" placeholder="Enter Preparation Time" />
                             </fieldset>
-                            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4 md:col-span-2">
+                            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-3 col-span-2">
                                 <label className="label">Category</label>
                                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                                     <label>

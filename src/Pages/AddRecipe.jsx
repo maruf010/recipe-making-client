@@ -6,7 +6,7 @@ import { AuthContext } from '../Context/AuthContext';
 const AddRecipe = () => {
     const { user } = useContext(AuthContext)
     const email = user.email
-    console.log(email);
+    // console.log(email);
 
     const navigate = useNavigate();
     const handleAddRecipe = (e) => {
@@ -14,12 +14,12 @@ const AddRecipe = () => {
         const form = e.target;
         const formData = new FormData(form);
         const newRecipe = Object.fromEntries(formData.entries())
-        console.log(newRecipe);
+        // console.log(newRecipe);
         // Add user email from context to newRecipe object
         newRecipe.email = email;
         newRecipe.likeCount = 0;
         //send to server
-        fetch("http://localhost:3000/recipes", {
+        fetch("https://recipe-server-iota.vercel.app/recipes", {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -28,7 +28,7 @@ const AddRecipe = () => {
         })
             .then(res => res.json())
             .then(data => {
-                console.log(data);
+                // console.log(data);
                 if (data.insertedId) {
                     Swal.fire({
                         title: "Recipe Added Successfully",

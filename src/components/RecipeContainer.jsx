@@ -6,7 +6,7 @@ const RecipeContainer = () => {
     const [topRecipes, setTopRecipes] = useState([]);
 
     useEffect(() => {
-        fetch('http://localhost:3000/top-recipes')
+        fetch('https://recipe-server-iota.vercel.app/top-recipes')
             .then(res => res.json())
             .then(data =>
                 setTopRecipes(data))

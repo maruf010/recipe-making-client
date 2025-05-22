@@ -3,9 +3,11 @@ import Swal from 'sweetalert2';
 import UpdateRecipe from '../components/UpdateRecipe';
 import { MdDelete } from 'react-icons/md';
 import { FaEdit } from 'react-icons/fa';
+import { useNavigate } from 'react-router';
 
 const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const navigate = useNavigate();
 
     const handleDelete = (_id) => {
         Swal.fire({
@@ -18,7 +20,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/recipes/${_id}`, {
+                fetch(`https://recipe-server-iota.vercel.app/recipes/${_id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())
@@ -32,6 +34,15 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
             }
         });
     };
+    const truncateText = (text, wordLimit = 10) => {
+        const words = text.split(' ');
+        if (words.length <= wordLimit) return text;
+        return words.slice(0, wordLimit).join(' ') + '...';
+    };
+
+    const handleShowMore = () => {
+        navigate(`/recipe-details/${recipe._id}`);
+    };
 
     return (
         <div>
@@ -39,15 +50,34 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                 <figure>
                     <img className='h-60 w-full' src={recipe.image} alt="Coming Soon" />
                 </figure>
-                <div className="card-body">
+                <div className=" space-y-2 p-5">
                     <h2 className="card-title">
                         {recipe.title}
                         <div className="badge badge-secondary">{recipe.cuisineType}</div>
                     </h2>
                     <div className="badge badge-outline">{recipe.time} min</div>
                     <div className="text-green-500">Category: <span className='text-fuchsia-600'>{recipe.categories}</span></div>
-                    <p className="text-green-500">Ingredients: <span className='text-gray-500'>{recipe.ingredients}</span></p>
-                    <p className="text-green-500">Instructions: <span className='text-gray-500'>{recipe.instructions}</span></p>
+
+                    <p className="text-green-500">
+                        Ingredients:{' '}
+                        <span className='text-gray-500'>
+                            {truncateText(recipe.ingredients)}
+                            {recipe.ingredients.split(' ').length > 20 && (
+                                <button onClick={handleShowMore} className="text-blue-400 text-sm  ml-1">Show more</button>
+                            )}
+                        </span>
+                    </p>
+
+                    <p className="text-green-500">
+                        Instructions:{' '}
+                        <span className='text-gray-500'>
+                            {truncateText(recipe.instructions)}
+                            {recipe.instructions.split(' ').length > 20 && (
+                                <button onClick={handleShowMore} className="text-blue-400 text-sm  ml-1">Show more</button>
+                            )}
+                        </span>
+                    </p>
+
                     <p className='border border-dashed text-gray-400'></p>
                     <div className="card-actions justify-end items-center space-x-4">
                         <div className='text-xl'>❤️ {recipe.likeCount}</div>

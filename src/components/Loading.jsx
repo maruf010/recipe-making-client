@@ -3,7 +3,7 @@ import { PulseLoader } from 'react-spinners';
 
 const Loading = () => {
     return (
-        <div className='flex justify-center items-center '>
+        <div className='flex justify-center items-center h-screen'>
             <div>
                 <PulseLoader
                     margin={2}

@@ -20,6 +20,7 @@ const Banner = () => {
             autoplay={{
                 delay: 3000,
                 disableOnInteraction: false,
+
             }}
             pagination={{
                 clickable: true,
@@ -28,10 +29,15 @@ const Banner = () => {
             modules={[Autoplay, Pagination, Navigation]}
             onAutoplayTimeLeft={onAutoplayTimeLeft}
             className="mySwiper"
+            breakpoints={{
+                320: { slidesPerView: 1 }, 
+                640: { slidesPerView: 1 }, 
+                1024: { slidesPerView: 1 }, 
+            }}
         >
             {/* slide 1  */}
             <SwiperSlide>
-                <section className="px-3 ">
+                <section className=" px-3">
                     <div className="container mx-auto">
                         <div className="text-center relative z-10 text-white mt-48 md:mt-52 lg:mt-64">
                             <h1 className="text-4xl md:text-5xl font-bold leading-none sm:text-6xl "> "🥥 নারিকেল সন্দেশ — ঝটপট ঘরে বানানো সেরা উপহার"
@@ -54,7 +60,7 @@ const Banner = () => {
                             </div>
                         </div>
                         <div>
-                            <img className='absolute top-0 left-0 w-screen h-screen object-cover z-0' src={banner1} alt="Coming" />
+                            <img className='absolute top-0 left-0 w-full h-full object-cover z-0' src={banner1} alt="Coming" />
                         </div>
                     </div>
                 </section>

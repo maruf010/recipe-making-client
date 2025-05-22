@@ -10,8 +10,8 @@ const AllRecipe = () => {
         const fetchRecipes = async () => {
             try {
                 const url = cuisineFilter.trim()
-                    ? `http://localhost:3000/recipes?cuisine=${encodeURIComponent(cuisineFilter.trim())}`
-                    : 'http://localhost:3000/recipes';
+                    ? `https://recipe-server-iota.vercel.app/recipes?cuisine=${encodeURIComponent(cuisineFilter.trim())}`
+                    : 'https://recipe-server-iota.vercel.app/recipes';
 
                 const res = await fetch(url);
                 const data = await res.json();

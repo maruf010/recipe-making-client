@@ -2,6 +2,8 @@ import React, { useContext, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import Swal from 'sweetalert2';
+import Lottie from 'lottie-react';
+import loveLike from '../assets/like.json'
 
 
 
@@ -21,7 +23,7 @@ const RecipeDetails = () => {
             return;
         }
 
-        const res = await fetch(`http://localhost:3000/recipes/${_id}`, { method: "PATCH" });
+        const res = await fetch(`https://recipe-server-iota.vercel.app/recipes/${_id}`, { method: "PATCH" });
         if (res.ok) setLikes(likes + 1);
     };
 
@@ -37,8 +39,8 @@ const RecipeDetails = () => {
                         </h1>
 
 
-                        <div className=''>
-                            <span className='mr-2 text-xl font-medium text-blue-600  p-1'>Category :</span>
+                        <div className='my-4 '>
+                            <span className='mr-2 text-xl font-medium text-blue-600  p-1'>Cuisine Type :</span>
 
                             <a className="relative px-5 py-2 font-medium text-white group">
                                 <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform translate-x-0 -skew-x-12 bg-purple-500 group-hover:bg-purple-700 group-hover:skew-x-12"></span>
@@ -49,7 +51,7 @@ const RecipeDetails = () => {
                                 <span className="relative">{cuisineType}</span>
                             </a>
                         </div>
-                        <p className="mt-6 mb-4 text-lg text-gray-500">
+                        <p className="mt-6 text-lg text-gray-500">
                             <span className='text-green-500'>Category : </span> {categories}
                         </p>
                         <div className='space-y-2 mt-5'>
@@ -78,9 +80,11 @@ const RecipeDetails = () => {
                             </Link>
                             <button
                                 onClick={handleLike}
-                                className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
-                            >❤️ {likes}
-
+                                className="flex justify-center items-center bg-blue-500 hover:bg-blue-600 text-white  rounded cursor-pointer text-lg"
+                            ><Lottie
+                                style={{ width: 50, height: 50 }}
+                                animationData={loveLike}></Lottie>
+                                <span className='pr-3'>{likes}</span>
                             </button>
                         </div>
                     </div>

@@ -4,11 +4,13 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 const Root = () => {
-    
+
 
     return (
-        <div>
-            <Navbar></Navbar>
+        <div className=' font-one'>
+            <div className='sticky top-0 z-50'>
+                <Navbar></Navbar>
+            </div>
             <Outlet></Outlet>
             <Footer></Footer>
         </div>

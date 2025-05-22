@@ -4,10 +4,10 @@ import { AuthContext } from '../Context/AuthContext';
 import toast from 'react-hot-toast';
 import { IoIosLogOut } from 'react-icons/io';
 
+
+
 const Navbar = () => {
     const { user, logOut } = useContext(AuthContext)
-    // console.log(user);
-
 
     const navigate = useNavigate()
     const links = (
@@ -37,13 +37,13 @@ const Navbar = () => {
             })
     }
     return (
-        <div className="navbar bg-base-100 shadow-sm">
+        <div className="navbar px-5 md:px-7  lg:px-20 font-one bg-white/30 backdrop-blur-sm ">
             <div className="navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} role="button" className=" lg:hidden p-2">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
                     </div>
-                    <ul 
+                    <ul
                         tabIndex={0}
                         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow space-y-2">
                         {links}
@@ -64,12 +64,14 @@ const Navbar = () => {
                         )}
                     </ul>
                 </div>
+                
                 <Link to='/'
                     onClick={() => {
                         ; (prev) => !prev
                         window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
-                    className="btn btn-ghost text-xl">RecipeBook</Link>
+                    className="btn btn-ghost text-xl">RecipeBook
+                </Link>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1 space-x-6">
@@ -85,10 +87,7 @@ const Navbar = () => {
                         className='btn btn-ghost btn-circle avatar relative group'
                     >
                         <div className='w-10 rounded-full '>
-                            {/* <img
-                                    alt="uploading"
-                                    src={`${user ? user.photoURL : "https://i.ibb.co.com/84TKBCHZ/user-icon-1024x1024-dtzturco.png"}`}
-                                /> */}
+
                             <img alt='Login' src={user ? user.photoURL : "https://i.ibb.co.com/84TKBCHZ/user-icon-1024x1024-dtzturco.png"} />
 
                             {/* hover profile name */}
@@ -119,9 +118,9 @@ const Navbar = () => {
                     {user ? (
                         <button
                             onClick={handleLogout}
-                            className='bg-white px-3 font-bold py-2 rounded-lg text-fuchsia-500 ml-4 border-2 hover:bg-fuchsia-500 hover:text-white cursor-pointer'
+                            className='bg-white px-2 font-bold py-2 rounded-lg text-fuchsia-500 ml-4 border-2 hover:bg-fuchsia-500 hover:text-white cursor-pointer'
                         >
-                            <IoIosLogOut />
+                            <IoIosLogOut size={20} />
                         </button>
                     ) : (
                         <Link
