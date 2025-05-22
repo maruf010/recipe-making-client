@@ -35,9 +35,7 @@ const RecipeDetails = () => {
                         <h1 className="text-2xl md:text-5xl font-bold leading-none sm:text-5xl">
                             Title: {title}
                         </h1>
-                        <p className="mt-6 mb-4 text-lg text-gray-500">
-                            <span className='text-green-500'>Instructions : </span> {instructions}
-                        </p>
+
 
                         <div className=''>
                             <span className='mr-2 text-xl font-medium text-blue-600  p-1'>Category :</span>
@@ -56,7 +54,10 @@ const RecipeDetails = () => {
                         </p>
                         <div className='space-y-2 mt-5'>
                             <p className='text-lg font-medium'>Time : <span className='text-green-500'>{time} min</span></p>
-                            <p className='text-lg font-medium'>Ingredients : <span className='text-orange-600'>{ingredients}</span></p>
+                            <p className="mt-6 mb-4 text-lg text-gray-500">
+                                <span className='text-green-500'>Instructions : </span> {instructions}
+                            </p>
+                            <p className='text-lg font-medium'>Ingredients : <span className='text-green-600'>{ingredients}</span></p>
                         </div>
                         <div className="mt-5 flex flex-col space-y-4 sm:items-center sm:justify-center sm:flex-row sm:space-y-0 sm:space-x-4 lg:justify-start gap-2">
 

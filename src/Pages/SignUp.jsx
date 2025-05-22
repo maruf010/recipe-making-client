@@ -29,9 +29,7 @@ const SignUp = () => {
         } else if (!/[a-z]/.test(password)) {
             toast.error('Must contain at least one Lowercase letter')
             return
-        } else {
-            toast.success('Password is valid!')
-        }
+        } 
 
         createUser(email, password)
             .then(res => {

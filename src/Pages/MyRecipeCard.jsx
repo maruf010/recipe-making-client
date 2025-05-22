@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
 import UpdateRecipe from '../components/UpdateRecipe';
+import { MdDelete } from 'react-icons/md';
+import { FaEdit } from 'react-icons/fa';
 
 const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -41,16 +43,17 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                     <h2 className="card-title">
                         {recipe.title}
                         <div className="badge badge-secondary">{recipe.cuisineType}</div>
-                        <div className="badge badge-outline">{recipe.time} min</div>
                     </h2>
+                    <div className="badge badge-outline">{recipe.time} min</div>
                     <div className="text-green-500">Category: <span className='text-fuchsia-600'>{recipe.categories}</span></div>
-                    <p>Ingredients: {recipe.ingredients}</p>
-                    <p>Instructions: {recipe.instructions}</p>
-
-                    <div className="card-actions justify-end items-center space-x-2">
-                        <div className='text-lg'>❤️ {recipe.likeCount}</div>
-                        <div onClick={() => handleDelete(recipe._id)} className="badge badge-outline cursor-pointer">Delete</div>
-                        <div onClick={() => setIsModalOpen(true)} className="badge badge-outline cursor-pointer">Update</div>
+                    <p className="text-green-500">Ingredients: <span className='text-gray-500'>{recipe.ingredients}</span></p>
+                    <p className="text-green-500">Instructions: <span className='text-gray-500'>{recipe.instructions}</span></p>
+                    <p className='border border-dashed text-gray-400'></p>
+                    <div className="card-actions justify-end items-center space-x-4">
+                        <div className='text-xl'>❤️ {recipe.likeCount}</div>
+                        <div onClick={() => handleDelete(recipe._id)} className=" cursor-pointer text-red-500"><MdDelete size={25} /></div>
+                        <div onClick={() => setIsModalOpen(true)} className=" cursor-pointer"><FaEdit size={25} />
+                        </div>
                     </div>
                 </div>
             </div>

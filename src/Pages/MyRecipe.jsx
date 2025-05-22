@@ -7,8 +7,7 @@ const MyRecipe = () => {
     const { user } = useContext(AuthContext)
     console.log(user);
     const initialRecipe = useLoaderData()
-    // console.log(initialRecipe);
-    
+
     const [recipes, setRecipes] = useState(initialRecipe);
 
     useEffect(() => {
@@ -26,7 +25,8 @@ const MyRecipe = () => {
                     <MyRecipeCard key={recipe._id}
                         recipes={recipes}
                         setRecipes={setRecipes}
-                        recipe={recipe}></MyRecipeCard>
+                        recipe={recipe}>
+                        </MyRecipeCard>
                 )
             }
         </div>

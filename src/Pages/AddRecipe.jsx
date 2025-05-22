@@ -17,6 +17,7 @@ const AddRecipe = () => {
         console.log(newRecipe);
         // Add user email from context to newRecipe object
         newRecipe.email = email;
+        newRecipe.likeCount = 0;
         //send to server
         fetch("http://localhost:3000/recipes", {
             method: 'POST',
@@ -92,7 +93,7 @@ const AddRecipe = () => {
                         </div>
                     </fieldset>
                 </div>
-                <input type="submit" className='btn mt-4 w-full' value="Add Recipe" />
+                <input type="submit" className='bg-green-500 btn mt-4 w-full' value="Add Recipe" />
             </form>
             <Link to='/'>
                 <button className="btn btn-primary mt-5 w-full">Back to Home</button>

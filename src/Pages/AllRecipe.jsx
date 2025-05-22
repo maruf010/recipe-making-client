@@ -5,7 +5,7 @@ import Loading from '../components/Loading';
 const AllRecipe = () => {
     const [recipes, setRecipes] = useState([]);
     const [cuisineFilter, setCuisineFilter] = useState("");
-    
+
     useEffect(() => {
         const fetchRecipes = async () => {
             try {
@@ -50,7 +50,8 @@ const AllRecipe = () => {
                             recipe={recipe}
                         />
                     )) : (
-                        <div>
+                        <div className='flex flex-col justify-center items-center'>
+                            <h2 className='text-4xl font-medium text-red-500'>No Recipe in this Cuisine</h2>
                             <Loading></Loading>
                         </div>
                     )
