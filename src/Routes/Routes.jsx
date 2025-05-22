@@ -37,9 +37,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/allRecipe',
-                loader: () => fetch('http://localhost:3000/recipes'),
                 Component: AllRecipe,
-                hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: '/addRecipe',
@@ -51,7 +49,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/myRecipe',
-                loader: ({params}) => fetch(`http://localhost:3000/my-recipes/${params.email}`),
+                loader: ({ params }) => fetch(`http://localhost:3000/my-recipes/${params.email}`),
                 element: (
                     <PrivateRoute>
                         <MyRecipe></MyRecipe>

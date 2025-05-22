@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const RecipeCard = ({ recipe }) => {
-    console.log(recipe);
+    // console.log(recipe);
     const { _id, likeCount, image, title, time, cuisineType,ingredients } = recipe;
 
     return (
@@ -23,7 +23,7 @@ const RecipeCard = ({ recipe }) => {
                 <div className="card-actions justify-end">
                     <div className="badge badge-outline">{time ? time : 0} min</div>
                     <Link to={`/recipe-details/${_id}`}>
-                        <div className="badge ">See Details</div>
+                        <div className="badge bg-green-500 font-medium">See Details</div>
                     </Link>
                     <div className="badge shadow-[0px_0px_30px_0px_rgba(163,48,134,0.7)]">❤️ {likeCount}</div>
                 </div>

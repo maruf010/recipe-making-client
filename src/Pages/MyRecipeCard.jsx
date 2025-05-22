@@ -47,7 +47,8 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                     <p>Ingredients: {recipe.ingredients}</p>
                     <p>Instructions: {recipe.instructions}</p>
 
-                    <div className="card-actions justify-end">
+                    <div className="card-actions justify-end items-center space-x-2">
+                        <div className='text-lg'>❤️ {recipe.likeCount}</div>
                         <div onClick={() => handleDelete(recipe._id)} className="badge badge-outline cursor-pointer">Delete</div>
                         <div onClick={() => setIsModalOpen(true)} className="badge badge-outline cursor-pointer">Update</div>
                     </div>
