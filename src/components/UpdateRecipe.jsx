@@ -40,7 +40,7 @@ const UpdateRecipe = ({ setIsModalOpen, recipe, recipes, setRecipes }) => {
 
     };
     return (
-        <dialog className="modal modal-open">
+        <dialog className="modal w-full modal-open ">
             <div className="mx-5 lg:mx-auto lg:w-8/12 ">
                 <div className=' p-2 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)]'>
                     <h1 className="text-3xl text-center font-bold mb-2 p-2 rounded-sm lg:mb-5 bg-fuchsia-500">Update Recipe Here</h1>

@@ -38,7 +38,7 @@ const AddRecipe = () => {
                     navigate('/allRecipe');
 
                     // reset the form
-                    // form.reset();
+                    form.reset();
                 }
 
             })
@@ -46,7 +46,7 @@ const AddRecipe = () => {
 
     return (
         <div className="mx-3 lg:w-11/12 lg:mx-auto mb-5">
-            <h1 className="text-3xl text-center mt-3 font-bold mb-10">Add Recipe now!</h1>
+            <h1 className="text-3xl text-center my-5 font-bold">Add Recipe now!</h1>
             <form onSubmit={handleAddRecipe}>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">

@@ -12,11 +12,17 @@ const Navbar = () => {
 
     const navigate = useNavigate()
     const links = (
-        <div className='flex flex-col lg:flex-row gap-3 pl-2 text-[16px] font-medium'>
-            <NavLink to='/' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500' : '')}>Home</NavLink>
-            <NavLink to='/allRecipe' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500' : '')}>All Recipe</NavLink>
-            <NavLink to='/addRecipe' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500' : '')}>Add Recipe</NavLink>
-            <NavLink to='/myRecipe' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500' : '')}>My Recipe</NavLink>
+        <div className='flex flex-col lg:flex-row gap-3  lg:gap-5 pl-2 text-[16px]'>
+            <NavLink to='/'
+                onClick={() => {
+                    ; (prev) => !prev
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                
+                className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500  ' : 'hover:text-green-500 transition-colors delay-100 duration-200')}>Home</NavLink>
+            <NavLink to='/allRecipe' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500 ' : 'hover:text-green-500 transition-colors delay-100 duration-200')}>All Recipe</NavLink>
+            <NavLink to='/addRecipe' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500 ' : 'hover:text-green-500 transition-colors delay-100 duration-200')}>Add Recipe</NavLink>
+            <NavLink to='/myRecipe' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500 ' : 'hover:text-green-500 transition-colors delay-100 duration-200')}>My Recipe</NavLink>
         </div>
     )
     const handleLogout = () => {
@@ -52,30 +58,42 @@ const Navbar = () => {
     };
 
     return (
-        <div className="navbar shadow px-5 md:px-7 lg:py-4 lg:px-20 font-one bg-white/30 backdrop-blur-sm ">
+        <div className="navbar shadow px-5 md:px-7 lg:py-4 lg:px-20 p-0 font-one bg-white/30 backdrop-blur-sm ">
             <div className="navbar-start">
-                <div className="dropdown">
+                <div className="dropdown cursor-pointer font-one">
                     <div tabIndex={0} role="button" className=" lg:hidden p-2">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
                     </div>
                     <ul
                         tabIndex={0}
-                        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow space-y-2">
+                        className="menu menu-sm dropdown-content  rounded-box z-1 mt-3 w-48 p-2 shadow space-y-2 bg-gray-600 dark:text-white ">
                         {links}
                         {user ? (
                             <button
                                 onClick={handleLogout}
-                                className='ml-2 text-[16px] text-start cursor-pointer'
+                                className='ml-2 pb-2 text-[16px] text-start cursor-pointer'
                             >
                                 Logout
                             </button>
                         ) : (
-                            <Link
-                                to='/signIn'
-                                className='ml-2 pb-2 text-start cursor-pointer'
-                            >
-                                Login
-                            </Link>
+                            <div className='space-y-2'>
+                                <div>
+                                    <Link
+                                        to='/signIn'
+                                        className='ml-2 pb-2 text-start cursor-pointer text-[16px]'
+                                    >
+                                        Login
+                                    </Link>
+                                </div>
+                                <div>
+                                    <Link
+                                        to='/signIn'
+                                        className='ml-2 pb-2 text-start cursor-pointer text-[16px]'
+                                    >
+                                        Register
+                                    </Link>
+                                </div>
+                            </div>
                         )}
                     </ul>
                 </div>
@@ -86,7 +104,7 @@ const Navbar = () => {
                         window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
                     className="">
-                    <span className="text-red-600 font-two font-bold text-2xl md:text-3xl">
+                    <span className="text-red-600 bold-font font-bold text-2xl md:text-3xl">
                         {' '}
                         <Typewriter
                             words={['RecipeBook',]}
@@ -102,7 +120,7 @@ const Navbar = () => {
                 </Link>
             </div>
             <div className="navbar-center hidden lg:flex">
-                <ul className="menu menu-horizontal px-1 space-x-6">
+                <ul className="menu menu-horizontal px-1 bold-font">
                     {links}
                 </ul>
             </div>
@@ -110,7 +128,7 @@ const Navbar = () => {
 
             <div className='navbar-end font-three'>
                 {/* theme changer */}
-                <div className='mr-3'>
+                <div className='mr-4'>
                     <label className="swap swap-rotate " >
                         {/* this hidden checkbox controls the state */}
                         <button type="checkbox m-0"
@@ -137,56 +155,76 @@ const Navbar = () => {
                     </label>
                 </div>
 
-                {/* user */}
-                <div className='dropdown dropdown-end'>
-                    <div
-                        tabIndex={0}
-                        role='button'
-                        className='btn btn-ghost btn-circle avatar relative group'
-                    >
-                        <div className='w-10 rounded-full '>
+                {/* user rounded animated*/}
+                <span className="relative flex">
+                    <span
+                        className="animate-ping absolute inline-flex h-8 w-8 rounded-full bg-fuchsia-400 opacity-100 ml-1 mt-1">
+                    </span>
+                    {/* user profile */}
+                    <div className='dropdown dropdown-end duration-600 relative'>
 
-                            <img alt='coming' src={user ? user.photoURL : "https://i.ibb.co.com/84TKBCHZ/user-icon-1024x1024-dtzturco.png"} />
+                        <div
+                            tabIndex={0}
+                            role='button'
+                            className='btn btn-ghost btn-circle avatar relative group'
+                        >
+                            <div className='w-10 rounded-full '>
 
-                            {/* hover profile name */}
-                            <div className='absolute top-full  transform -translate-x-1/2 mt-4 px-3 bg-fuchsia-700 text-white py-1 text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap'>
-                                <p>{user ? user.displayName : 'Please Login'}</p>
+                                <img alt='coming' src={user ? user.photoURL : "https://i.ibb.co.com/84TKBCHZ/user-icon-1024x1024-dtzturco.png"} />
+
+                                {/* hover profile name */}
+                                <div className='absolute top-full  transform -translate-x-1/2 mt-5 px-3 bg-fuchsia-700 text-white py-1 text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap  right-0  -mr-15'>
+                                    {user ? user.displayName : 'Please Login'}
+                                </div>
                             </div>
                         </div>
+                        <ul
+                            tabIndex={0}
+                            className='menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow'
+                        >
+                            <li>
+                                {user ? (
+                                    <Link to='/profile' className='text-lg'>
+                                        Profile
+                                    </Link>
+                                ) : (
+                                    <Link to='/signIn' className='px-4 py-2 text-lg'>
+                                        Login
+                                    </Link>
+                                )}
+                            </li>
+                        </ul>
                     </div>
-                    <ul
-                        tabIndex={0}
-                        className='menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow'
-                    >
-                        <li>
-                            {user ? (
-                                <Link to='/profile' className='text-lg'>
-                                    Profile
-                                </Link>
-                            ) : (
-                                <Link to='/signIn' className='px-4 py-2 text-lg'>
-                                    Login
-                                </Link>
-                            )}
-                        </li>
-                    </ul>
-                </div>
+                </span>
 
-                <div className='hidden md:flex font-two font-bold'>
+                <div className='hidden lg:flex font-two font-bold'>
                     {user ? (
                         <button
                             onClick={handleLogout}
-                            className='bg-white px-2 font-bold py-2 rounded-lg text-fuchsia-500 ml-4 border-2 hover:bg-fuchsia-500 hover:text-white cursor-pointer'
+                            className='bg-white px-2 font-bold py-2 rounded-lg text-fuchsia-500 ml-4 border-2 hover:bg-fuchsia-500 hover:text-white cursor-pointer transition-colors delay-100 duration-200'
                         >
                             <IoIosLogOut size={20} />
                         </button>
                     ) : (
-                        <Link
-                            to='/signIn'
-                            className='bg-white px-4 py-2 rounded-lg text-fuchsia-500 ml-4 border-2 hover:bg-fuchsia-500  cursor-pointer   hover:text-white'
-                        >
-                            Login
-                        </Link>
+                        <div className='flex'>
+                            <div>
+                                <Link
+                                    to='/signIn'
+                                    className='bg-fuchsia-500 px-4 py-2 rounded-lg hover:text-fuchsia-500 ml-4 
+                                    border-2 border-fuchsia-500 transition-colors delay-100 duration-200 hover:border-2 hover:bg-white cursor-pointer   text-white'
+                                >
+                                    Login
+                                </Link>
+                            </div>
+                            <div>
+                                <Link
+                                    to='/signUp'
+                                    className='bg-white px-4 py-2 rounded-lg text-fuchsia-500 ml-4 border-2 hover:bg-fuchsia-500  cursor-pointer   transition-colors delay-100 duration-200 hover:text-white'
+                                >
+                                    Register
+                                </Link>
+                            </div>
+                        </div>
                     )}
                 </div>
             </div>

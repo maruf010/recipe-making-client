@@ -2,7 +2,7 @@
 
 Welcome to **Recipe Book**, a full-stack web application where food enthusiasts can explore, share, and manage their favorite recipes. Users can like recipes, add them to a wishlist, and manage their own contributions in a secure and engaging platform.
 
-🔗 **Live Website**: [https://your-live-site-link.com](https://your-live-site-link.com)
+🔗 **Live Website**: [https://recipe-book-limit.netlify.app](https://recipe-book-limit.netlify.app)
 
 ---
 
@@ -47,10 +47,13 @@ Welcome to **Recipe Book**, a full-stack web application where food enthusiasts 
 
 | Frontend                | Backend                  | Authentication | Styling         |
 | ----------------------- | ------------------------ | -------------- | --------------- |
-| React.js                | Node.js + Express.js     | Firebase Auth  | Tailwind CSS    |
+| React.js                | Node.js                  | Firebase Auth  | Tailwind CSS    |
+| many many tools         |        Express.js        |                | React Tooltip   |
 | React Router DOM        | MongoDB + Mongoose       | Google Sign-In | SweetAlert2     |
 | Lottie React            | dotenv for env variables |                | React Hot Toast |
 | React Simple Typewriter |                          |                | React Tooltip   |
+
+---
 
 ---
 
@@ -60,6 +63,6 @@ Welcome to **Recipe Book**, a full-stack web application where food enthusiasts 
   
 - **Server GitHub**: [https://github.com/Programming-Hero-Web-Course4/b11a10-server-side-maruf010](https://github.com/Programming-Hero-Web-Course4/b11a10-server-side-maruf010)
   
-- **Live Site**: [https://your-live-site-link.com](https://your-live-site-link.com)
+- **Live Site**: [https://recipe-book-limit.netlify.app](https://recipe-book-limit.netlify.app)
 
 ---

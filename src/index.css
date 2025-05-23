@@ -1,9 +1,6 @@
-body {
-    overflow-x: hidden,
-}
-
-@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poetsen+One&display=swap');
 
 @import "tailwindcss";
 @plugin "daisyui";
@@ -13,6 +10,15 @@ body {
     font-family: "Noto Serif", serif;
 }
 
-.font-two {
-    font-family: "Bitter", serif;
+.bangla-font {
+    font-family: "Anek Bangla", sans-serif;
+}
+
+.bold-font {
+    font-family: "Poetsen One", sans-serif;
+    font-weight: lighter;
+}
+
+:root {
+    scrollbar-color:  red;
 }

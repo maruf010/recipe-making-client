@@ -34,7 +34,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
             }
         });
     };
-    const truncateText = (text, wordLimit = 12) => {
+    const truncateText = (text, wordLimit = 13) => {
         const words = text.split(' ');
         if (words.length <= wordLimit) return text;
         return words.slice(0, wordLimit).join(' ') + '...';
@@ -46,14 +46,14 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
 
     return (
         <div>
-            <div className="card bg-base-100 shadow-lg">
+            <div className="card bg-base-100 shadow-lg bold-font">
                 <figure>
                     <img className='h-60 w-full' src={recipe.image} alt="Coming Soon" />
                 </figure>
                 <div className=" space-y-2 p-5">
                     <h2 className="card-title text-2xl">
                         {recipe.title}
-                        <div className="badge badge-secondary">{recipe.cuisineType}</div>
+                        <div className="badge font-one badge-secondary">{recipe.cuisineType}</div>
                     </h2>
                     <div className="badge badge-outline">{recipe.time} min</div>
                     <div className="text-green-500">Category: <span className='text-fuchsia-600'>{recipe.categories}</span></div>
@@ -63,7 +63,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                         <span className='text-gray-500'>
                             {truncateText(recipe.ingredients)}
                             {recipe.ingredients.split(' ').length > 12 && (
-                                <button onClick={handleShowMore} className="text-blue-400 text-sm  ml-1">Show more</button>
+                                <button onClick={handleShowMore} className="text-blue-500 text-[12px]  cursor-pointer  ml-1">Show more</button>
                             )}
                         </span>
                     </p>
@@ -73,7 +73,7 @@ const MyRecipeCard = ({ recipe, recipes, setRecipes }) => {
                         <span className='text-gray-500'>
                             {truncateText(recipe.instructions)}
                             {recipe.instructions.split(' ').length > 12 && (
-                                <button onClick={handleShowMore} className="text-blue-400 text-sm  ml-1">Show more</button>
+                                <button onClick={handleShowMore} className="text-blue-500 text-[12px]  cursor-pointer ml-1">Show more</button>
                             )}
                         </span>
                     </p>

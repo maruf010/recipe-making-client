@@ -30,20 +30,20 @@ const Banner = () => {
             onAutoplayTimeLeft={onAutoplayTimeLeft}
             className="mySwiper"
             breakpoints={{
-                320: { slidesPerView: 1 }, 
-                640: { slidesPerView: 1 }, 
-                1024: { slidesPerView: 1 }, 
+                320: { slidesPerView: 1 },
+                640: { slidesPerView: 1 },
+                1024: { slidesPerView: 1 },
             }}
         >
             {/* slide 1  */}
             <SwiperSlide>
-                <section className=" px-3">
+                <section className="bangla-font px-3">
                     <div className="container mx-auto">
                         <div className="text-center relative z-10 text-white mt-48 md:mt-52 lg:mt-64">
-                            <h1 className="text-4xl md:text-5xl font-bold leading-none sm:text-6xl "> "🥥 নারিকেল সন্দেশ — ঝটপট ঘরে বানানো সেরা উপহার"
+                            <h1 className=" text-4xl md:text-5xl font-bold leading-none sm:text-6xl "> "🥥 নারিকেল সন্দেশ — ঝটপট ঘরে বানানো সেরা উপহার"
                             </h1>
-                            <p className="mt-6 mb-8 text-lg sm:mb-12 md:w-1/2 mx-auto">
-                                নরম ও মোলায়েম নারকেল আর ক্ষীরের মিশ্রণে তৈরি হয় এই দারুণ সুস্বাদু সন্দেশ। খুব কম উপকরণে ও কম সময়েই তৈরি করা যায় বলে যেকোনো উৎসব, অতিথি আপ্যায়ন বা ঘরোয়া উপহারের জন্য এটি একেবারে পারফেক্ট! মুখে দিলে গলে যায় – এমন স্বাদ সবাইকে মুগ্ধ করবেই।
+                            <p className="bangla-font mt-6 mb-8 text-lg sm:mb-12 md:w-1/2 mx-auto">
+                                নরম ও মোলায়েম নারকেল আর ক্ষীরের মিশ্রণে তৈরি হয় এই দারুণ সুস্বাদু সন্দেশ।  যেকোনো উৎসব, অতিথি আপ্যায়ন বা ঘরোয়া উপহারের জন্য এটি একেবারে পারফেক্ট!
                             </p>
                             <div className="mx-auto flex justify-center pb-52">
                                 <a onClick={() => {
@@ -67,12 +67,12 @@ const Banner = () => {
             </SwiperSlide>
             {/* slide 2 */}
             <SwiperSlide>
-                <section className="px-3">
+                <section className=" bangla-font px-3">
                     <div className="container mx-auto ">
                         <div className="text-center relative z-10 text-white mt-48 md:mt-52 lg:mt-64">
                             <h1 className="text-4xl md:text-5xl font-bold leading-none sm:text-6xl"> "শাক ভাজি মিক্স — স্বাস্থ্যকর ও উপকারী ডেইলি মিল"
                             </h1>
-                            <p className="mt-6 mb-8 text-lg sm:mb-12 md:w-1/2 mx-auto">দিনের প্রায় কোনও সময়েই তৈরি করে পরিবেশন করতে পারবেন এই রঙ-বেরঙের শাক-সরষে ও ভাজি মিশ্রণ, যা সুস্বাদু হওয়ার পাশাপাশি দেহের পুষ্টির চাহিদা পূরণ করে। ঢেঁড়স, পালং, মোড়া শাক, পলক শাকের মতো ভিটামিন আর মিনারেল সমৃদ্ধ শাকগুলি মিহি করে কেটে আলু, গাজর কিংবা বেগুনের স্লাইসের সঙ্গে হালকা মশলায় ভাজুন। একপাশে স্বল্পতেলে ভাজা সরষের বীজ আর আদা–রসুনের ফোঁটা অল্প তেল মিশিয়ে ঝাঁকে ঝাঁকে স্বাদে ভরিয়ে তুলুন।
+                            <p className="mt-6 mb-8 text-lg sm:mb-12 md:w-1/2 mx-auto">দিনের প্রায় কোনও সময়েই তৈরি করে পরিবেশন করতে পারবেন এই রঙ-বেরঙের শাক-সরষে ও ভাজি মিশ্রণ, যা সুস্বাদু হওয়ার পাশাপাশি দেহের পুষ্টির চাহিদা পূরণ করে।
                             </p>
                             <div className="mx-auto flex justify-center">
                                 <a onClick={() => {
@@ -96,12 +96,12 @@ const Banner = () => {
             </SwiperSlide>
             {/* slide 3 */}
             <SwiperSlide>
-                <section className="px-3">
+                <section className="px-3 bangla-font">
                     <div className="container mx-auto ">
                         <div className="text-center relative z-10 text-white mt-48 md:mt-52 lg:mt-64">
                             <h1 className="text-4xl md:text-5xl font-bold leading-none sm:text-6xl">🍗 চিকেন রোস্ট — বিয়েবাড়ির স্বাদ এখন ঘরেই"
                             </h1>
-                            <p className="mt-6 mb-8 text-lg sm:mb-12 md:w-1/2 mx-auto">সুন্দর করে মসলা মাখানো চিকেন, ঘন গ্রেভিতে রান্না, আর তার সাথে ঘরভর্তি সুগন্ধ — ঠিক যেন বিয়েবাড়ির স্পেশাল চিকেন রোস্ট! এই রেসিপিতে আপনি খুব সহজেই রেস্টুরেন্ট স্টাইল বা বিয়েবাড়ির মতো সুস্বাদু চিকেন রোস্ট তৈরি করতে পারবেন ঘরেই।
+                            <p className="mt-6 mb-8 text-lg sm:mb-12 md:w-1/2 mx-auto">সুন্দর করে মসলা মাখানো চিকেন, ঘন গ্রেভিতে রান্না, আর তার সাথে ঘরভর্তি সুগন্ধ — ঠিক যেন বিয়েবাড়ির স্পেশাল চিকেন রোস্ট!
                             </p>
                             <div className="mx-auto flex justify-center">
                                 <a onClick={() => {

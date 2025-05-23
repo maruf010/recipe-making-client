@@ -1,9 +1,11 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import Swal from 'sweetalert2';
 import Lottie from 'lottie-react';
 import loveLike from '../assets/like.json'
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 
 
@@ -27,14 +29,21 @@ const RecipeDetails = () => {
         if (res.ok) setLikes(likes + 1);
     };
 
+    useEffect(() => {
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+    }, []);
+
 
     return (
-        <div className='font-three w-11/12 mx-auto py-10 md:py-5 lg:py-0'>
+        <div data-aos="fade-down-right" data-aos-offset="200" className='font-three w-11/12 mx-auto py-10 md:py-5 lg:py-0'>
             <section className="min-h-screen">
                 <div className="container flex items-center gap-10  mx-auto sm:py-12 lg:py-12 lg:flex-row flex-col-reverse">
                     {/* details */}
                     <div className="w-full text-center rounded-sm  lg:text-left p-5 lg:p-10 shadow-[0px_0px_32px_-15px_rgba(245,0,255,0.5)]">
-                        <h1 className="text-2xl md:text-5xl font-bold leading-none sm:text-5xl">
+                        <h1 className="bold-font text-2xl md:text-5xl font-bold leading-none sm:text-5xl">
                             Title: {title}
                         </h1>
 
@@ -61,7 +70,7 @@ const RecipeDetails = () => {
                             </p>
                             <p className='text-lg font-medium'>Ingredients : <span className='text-green-600'>{ingredients}</span></p>
                         </div>
-                        <div className="mt-5 flex flex-col space-y-4 sm:items-center sm:justify-center sm:flex-row sm:space-y-0 sm:space-x-4 lg:justify-start gap-2">
+                        <div className="mt-5 flex flex-col-reverse  space-y-4 sm:items-center sm:justify-center sm:flex-row sm:space-y-0 sm:space-x-4 lg:justify-start gap-2">
 
                             <Link to='/' onClick={() => {
                                 (prev => !prev)
@@ -80,20 +89,17 @@ const RecipeDetails = () => {
                             </Link>
                             <button
                                 onClick={handleLike}
-                                className="flex justify-center items-center bg-blue-500 hover:bg-blue-600 text-white  rounded cursor-pointer text-lg"
+                                className="hover:bg-blue-800 transition-colors delay-200 duration-300 flex justify-center items-center  text-white  rounded cursor-pointer px-4 text-lg bg-blue-500"
                             ><Lottie
                                 style={{ width: 50, height: 50 }}
                                 animationData={loveLike}></Lottie>
-                                <span className='pr-3'>{likes}</span>
+                                <span className='pr-3 '>{likes}</span>
                             </button>
                         </div>
                     </div>
                     {/* image form */}
                     <div className="flex flex-col mx-auto lg:max-w-md xl:max-w-lg">
-                        <img src={image} alt="Coming" className="w-full md:w-5/6 mx-auto rounded-2xl " />
-                        <div>
-
-                        </div>
+                        <img src={image} alt="Coming" className="w-full h-80 md:h-auto md:w-5/6 mx-auto rounded-xl " />
                     </div>
                 </div>
             </section>

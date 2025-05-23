@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import RecipeCard from '../components/RecipeCard';
-import Loading from '../components/Loading';
+
 
 const AllRecipe = () => {
     const [recipes, setRecipes] = useState([]);
@@ -27,10 +27,10 @@ const AllRecipe = () => {
 
 
     return (
-        <div className='min-h-screen mx-5 md:w-11/12 md:mx-auto '>
+        <div className='min-h-screen mx-5 md:w-11/12 md:mx-auto bold-font'>
             <div className='my-5'>
                 <select
-                    className='select select-bordered w-full max-w-xs'
+                    className='select select-bordered w-full max-w-xs space-y-3'
                     value={cuisineFilter}
                     onChange={(e) => setCuisineFilter(e.target.value)}
                 >

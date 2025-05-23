@@ -19,24 +19,26 @@ const HomeCard = ({ singleRecipe }) => {
 
     useEffect(() => {
         AOS.init({
-            duration: 1500,
+            duration: 1000,
             once: true,
         });
     }, []);
     return (
         <div>
-            <div data-aos="zoom-in" data-aos-offset="200" className="card bg-base-100 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)] ">
+            <div data-aos="zoom-in" data-aos-offset="100" className="card bg-base-100 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)] ">
                 <figure>
                     <img
-                        className='h-60 w-full'
+                        className='h-60 lg:h-68 w-full'
                         src={image}
                         alt="Coming Soon..." />
                 </figure>
                 <div className="space-y-4 p-5">
-                    <h2 className="card-title">
+                    <h2 className="card-title  md:text-2xl">
                         {title}
-                        <div className="badge badge-secondary">{cuisineType}</div>
+                        <div className="badge badge-secondary text-xl p-4 absolute -right-2 top-5">{cuisineType}</div>
                     </h2>
+                    <div className="badge badge-outline 
+                        text-[15px] md:text-lg p-4">Duration : {time ? time : 0} min</div>
                     <p className="text-green-500">
                         Ingredients:{' '}
                         <span className='text-gray-500'>
@@ -56,14 +58,15 @@ const HomeCard = ({ singleRecipe }) => {
                             )}
                         </span>
                     </p>
-                    <div className="card-actions py-3 justify-end">
-                        <div className="badge badge-outline 
-                        text-[15px] md:text-lg p-4">Duration : {time ? time : 0} min</div>
-                        <Link to={`/recipe-details/${_id}`}>
-                            <div className="badge bg-fuchsia-600 text-white  text-[15px] md:text-lg font-medium p-4">See Details</div>
-                        </Link>
-                        <div className="text-lg lg:text-xl">❤️ {likeCount}</div>
+                    <div className="card-actions py-2 justify-end">
+                        <div className='flex items-center gap-3'>
+                            <Link to={`/recipe-details/${_id}`}>
+                                <div className="badge bg-fuchsia-600 text-white  text-[15px] md:text-lg bold-font p-5 hover:bg-fuchsia-800 transition-colors delay-200 duration-300">See Details</div>
+                            </Link>
+                            <div className="text-lg md:text-xl lg:text-2xl mr-3">❤️ {likeCount}</div>
+                        </div>
                     </div>
+
                 </div>
             </div>
         </div>
