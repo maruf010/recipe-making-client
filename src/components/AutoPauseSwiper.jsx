@@ -1,24 +1,32 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
+import 'swiper/css/free-mode';
 
-const StaticThreeCardSlider = () => {
+const ContinuousSwiper = () => {
     const swiperRef = useRef(null);
+    const [activeIndex, setActiveIndex] = useState(0);
 
     return (
         <div
             onMouseEnter={() => swiperRef.current?.swiper.autoplay.stop()}
             onMouseLeave={() => swiperRef.current?.swiper.autoplay.start()}
-            className="w-full max-w-6xl mx-auto py-12 px-4"
+            className="w-full max-w-7xl mx-auto py-10 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)]"
         >
             <Swiper
                 modules={[Autoplay]}
                 loop={true}
+                freeMode={true}
                 centeredSlides={true}
-                slidesPerView={1.5} // show part of left/right
+                slidesPerView={3}
+                breakpoints={{
+                    320: { slidesPerView: 1 },
+                    640: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 },
+                }}
                 spaceBetween={30}
-                speed={4000}
+                speed={5000}
                 autoplay={{
                     delay: 0,
                     disableOnInteraction: false,
@@ -27,40 +35,74 @@ const StaticThreeCardSlider = () => {
                 onSwiper={(swiper) => {
                     swiperRef.current = { swiper };
                 }}
-                className="select-none"
+                onSlideChange={(swiper) => {
+                    setActiveIndex(swiper.realIndex);
+                }}
             >
                 <SwiperSlide>
-                    {({ isActive }) => (
-                        <div className={`h-64 w-80 rounded-xl p-4 text-white text-2xl font-bold flex items-center justify-center bg-red-500 transition-all duration-500
-              ${isActive ? 'scale-110 blur-0 z-20 shadow-2xl' : 'scale-90 blur-sm z-10 opacity-70'}
-            `}>
-                            Card 1
+                    <div className={`transition-all mx-3 duration-500 ease-in-out rounded-xl p-4 flex items-center justify-center text-2xl font-bold border 
+                        ${activeIndex === 0 ? 'scale-110 z-20 blur-0 shadow-lg' : 'scale-95 blur-sm '} `}>
+                        <div className="w-full max-w-xs overflow-hidden  rounded-lg shadow-lg">
+                            <img className="object-cover w-full h-56" src="https://i.ibb.co/vCS5r0zs/158-Diploma-in-Professional-Chef.jpg" alt="" />
+                            <div className="py-5 text-center">
+                                <p className="block text-xl font-bold " tabindex="0" role="link">Jorina Begum</p>
+                                <span className="text-sm ">Master Chef</span>
+                            </div>
                         </div>
-                    )}
+                    </div>
+                </SwiperSlide>
+                <SwiperSlide>
+                    <div className={`transition-all mx-3 duration-500 ease-in-out rounded-xl p-4 flex items-center justify-center text-2xl font-bold border  
+                        ${activeIndex === 1 ? 'scale-110 z-20 blur-0 shadow-lg' : 'scale-95 blur-sm '}`}>
+                        <div className="w-full max-w-xs overflow-hidden  rounded-lg shadow-lg">
+                            <img className="object-cover w-full h-56" src="https://i.ibb.co/gbs8n9Bd/images-2.jpg" alt="" />
+                            <div className="py-5 text-center">
+                                <p className="block text-xl font-bold " tabindex="0" role="link">Jhankar Mahbub</p>
+                                <span className="text-sm ">Master Chef Pro Max</span>
+                            </div>
+                        </div>
+                    </div>
+                </SwiperSlide>
+                <SwiperSlide>
+                    <div className={`transition-all mx-3 duration-500 ease-in-out rounded-xl p-4 flex items-center justify-center text-2xl font-bold border  
+                        ${activeIndex === 2 ? 'scale-110 z-20 blur-0 shadow-lg' : 'scale-95 blur-sm '}`}>
+                        <div className="w-full max-w-xs overflow-hidden  rounded-lg shadow-lg">
+                            <img className="object-cover w-full h-56" src="https://i.ibb.co/Kpvp8DKn/469801999-3996519410633268-8403532295120953709-n.jpg" alt="" />
+                            <div className="py-5 text-center">
+                                <p className="block text-xl font-bold " tabindex="0" role="link">Gias Uddin</p>
+                                <span className="text-sm ">Master Chef</span>
+                            </div>
+                        </div>
+                    </div>
+                </SwiperSlide>
+                <SwiperSlide>
+                    <div className={`transition-all mx-3 duration-500 ease-in-out rounded-xl p-4 flex items-center justify-center text-2xl font-bold   border 
+                        ${activeIndex === 3 ? 'scale-110 z-20 blur-0 shadow-lg' : 'scale-95 blur-sm '}`}>
+                        <div className="w-full max-w-xs overflow-hidden  rounded-lg shadow-lg">
+                            <img className="object-cover w-full h-56" src="https://i.ibb.co/fVgXK5tZ/images-3.jpg" alt="" />
+                            <div className="py-5 text-center">
+                                <p className="block text-xl font-bold " tabindex="0" role="link">Abdur Rakib</p>
+                                <span className="text-sm ">Master Chef Halka</span>
+                            </div>
+                        </div>
+                    </div>
+                </SwiperSlide>
+                <SwiperSlide>
+                    <div className={`transition-all mx-3 duration-500 ease-in-out rounded-xl p-4 flex items-center justify-center text-2xl font-bold border  
+                        ${activeIndex === 4 ? 'scale-110 z-20 blur-0 shadow-lg' : 'scale-95 blur-sm '}`}>
+                        <div className="w-full max-w-xs overflow-hidden  rounded-lg shadow-lg">
+                            <img className="object-cover w-full h-56" src="https://i.ibb.co/hJkG65nQ/Escoffier-graduate-Trenin-Nubiru-stands-proudly-smiling-in-an-Escoffier-kitchen-768.jpg" alt="" />
+                            <div className="py-5 text-center">
+                                <p className="block text-xl font-bold " tabindex="0" role="link">Moga Uddin</p>
+                                <span className="text-sm ">Master Chef Pro</span>
+                            </div>
+                        </div>
+                    </div>
                 </SwiperSlide>
 
-                <SwiperSlide>
-                    {({ isActive }) => (
-                        <div className={`h-64 w-80 rounded-xl p-4 text-white text-2xl font-bold flex items-center justify-center bg-green-500 transition-all duration-500
-              ${isActive ? 'scale-110 blur-0 z-20 shadow-2xl' : 'scale-90 blur-sm z-10 opacity-70'}
-            `}>
-                            Card 2
-                        </div>
-                    )}
-                </SwiperSlide>
-
-                <SwiperSlide>
-                    {({ isActive }) => (
-                        <div className={`h-64 w-80 rounded-xl p-4 text-white text-2xl font-bold flex items-center justify-center bg-blue-500 transition-all duration-500
-              ${isActive ? 'scale-110 blur-0 z-20 shadow-2xl' : 'scale-90 blur-sm z-10 opacity-70'}
-            `}>
-                            Card 3
-                        </div>
-                    )}
-                </SwiperSlide>
             </Swiper>
         </div>
     );
 };
 
-export default StaticThreeCardSlider;
+export default ContinuousSwiper;

@@ -18,7 +18,7 @@ const Navbar = () => {
                     ; (prev) => !prev
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
-                
+
                 className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500  ' : 'hover:text-green-500 transition-colors delay-100 duration-200')}>Home</NavLink>
             <NavLink to='/allRecipe' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500 ' : 'hover:text-green-500 transition-colors delay-100 duration-200')}>All Recipe</NavLink>
             <NavLink to='/addRecipe' className={({ isActive }) => (isActive ? 'text-red-500 lg:border-b lg:border-b-red-500 ' : 'hover:text-green-500 transition-colors delay-100 duration-200')}>Add Recipe</NavLink>
@@ -87,7 +87,7 @@ const Navbar = () => {
                                 </div>
                                 <div>
                                     <Link
-                                        to='/signIn'
+                                        to='/signUp'
                                         className='ml-2 pb-2 text-start cursor-pointer text-[16px]'
                                     >
                                         Register
