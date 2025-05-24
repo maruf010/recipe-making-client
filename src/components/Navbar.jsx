@@ -168,7 +168,7 @@ const Navbar = () => {
                             role='button'
                             className='btn btn-ghost btn-circle avatar relative group'
                         >
-                            <div className='w-10 rounded-full '>
+                            <div className='w-10 rounded-full border border-fuchsia-500'>
 
                                 <img alt='coming' src={user ? user.photoURL : "https://i.ibb.co.com/84TKBCHZ/user-icon-1024x1024-dtzturco.png"} />
 

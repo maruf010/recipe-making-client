@@ -43,6 +43,7 @@ const RecipeDetails = () => {
                 <div className="container flex items-center gap-10  mx-auto sm:py-12 lg:py-12 lg:flex-row flex-col-reverse">
                     {/* details */}
                     <div className="w-full text-center rounded-sm  lg:text-left p-5 lg:p-10 shadow-[0px_0px_32px_-15px_rgba(245,0,255,0.5)]">
+                        <p className='md:text-xl mb-3 text-green-500'><span className='text-pink-500 bold-font'>{likes}</span> people interested in this recipe</p>
                         <h1 className="bold-font text-2xl md:text-5xl font-bold leading-none sm:text-5xl">
                             Title: {title}
                         </h1>
