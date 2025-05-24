@@ -7,7 +7,7 @@ import { Typewriter } from 'react-simple-typewriter';
 const TodaySpecial = () => {
     return (
 
-        <div className=" lg:w-11/12 lg:mx-auto mx-3 lg:flex justify-evenly my-10 items-center rounded-lg  shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)]">
+        <div className=" lg:w-11/12 lg:mx-auto mx-3 lg:flex justify-evenly my-10 items-center rounded-xl  shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)]">
             <div className=''>
                 <RunningBurger></RunningBurger>
             </div>
@@ -23,7 +23,7 @@ const TodaySpecial = () => {
                         cursorStyle="|"
                         typeSpeed={70}
                         deleteSpeed={50}
-                        delaySpeed={900}
+                        delaySpeed={800}
                     />
                 </span>
             </div>

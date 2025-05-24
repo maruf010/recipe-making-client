@@ -19,13 +19,13 @@ const HomeCard = ({ singleRecipe }) => {
 
     useEffect(() => {
         AOS.init({
-            duration: 1000,
+            duration: 700,
             once: true,
         });
     }, []);
     return (
         <div>
-            <div data-aos="zoom-in" data-aos-offset="100" className="card bg-base-100 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)] ">
+            <div data-aos="fade-down-right" data-aos-offset="100" className="card bg-base-100 shadow-[0px_0px_20px_0px_rgba(156,39,176,0.3),0px_0px_40px_0px_rgba(156,39,176,0.1)] ">
                 <figure>
                     <img
                         className='h-60 lg:h-68 w-full'

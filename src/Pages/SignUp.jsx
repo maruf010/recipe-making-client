@@ -42,11 +42,13 @@ const SignUp = () => {
                     })
                     .catch((error) => {
                         console.log(error)
+                        
                         setUser(user)
                     })
             })
             .catch(error => {
                 console.log(error);
+                
             })
     };
     const handleGoogleLogin = async () => {

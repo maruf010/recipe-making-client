@@ -31,10 +31,10 @@ const SignIn = () => {
                 navigate(`${location.state ? location.state : '/'}`)
             })
             .catch((error) => {
-                const errorCode = error.code
+                // const errorCode = error.code
                 // const errorMessage = error.message;
                 // alert(errorCode, errorMessage)
-                toast.error(errorCode)
+                toast.error('Email or password is incorrect ! ')
             })
     }
 

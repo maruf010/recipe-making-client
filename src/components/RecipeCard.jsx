@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { AuthContext } from '../Context/AuthContext';
+
 
 const RecipeCard = ({ recipe }) => {
     // console.log(recipe);
@@ -34,11 +34,11 @@ const RecipeCard = ({ recipe }) => {
                 <p className='font-medium'>Ingredients: <span className='text-green-400'>{ingredients}</span></p>
                 {/* <p className='font-medium'>Instructions: <span className='text-green-400'>{instructions}</span></p> */}
                 <div className="card-actions justify-end">
-                    <div className="badge badge-outline">{time ? time : 0} min</div>
+                    <div className="badge  badge-outline">{time ? time : 0} min</div>
                     <Link to={`/recipe-details/${_id}`}>
                         <div className="badge text-white bg-green-500 font-medium p-3 bold-font">See Details</div>
                     </Link>
-                    <div className="badge shadow-[0px_0px_42px_-2px_rgba(57,57,61,0.35)]">❤️ {likeCount}</div>
+                    <div className="badge text-green-500 font-medium shadow-[0px_0px_42px_-2px_rgba(57,57,61,0.35)]">❤️ {likeCount}</div>
                 </div>
             </div>
         </div>
